@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+  <title>Mất kết nối</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
+      background: #f4f5f7; color: #2b2f38;
+      font: 14px/1.5 "Segoe UI", "Noto Sans", Ubuntu, system-ui, sans-serif;
+    }
+    h1 { font-size: 20px; margin: 0; }
+    p { margin: 0; color: #5d6472; max-width: 420px; }
+    code { font-size: 12px; color: #8b91a0; }
+    a { margin-top: 8px; background: #0068ff; color: #fff; text-decoration: none; padding: 8px 20px; border-radius: 8px; }
+    a:focus-visible { outline: 2px solid #0068ff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Không kết nối được Zalo</h1>
+  <p>Kiểm tra mạng / proxy của tài khoản này. Jalo sẽ tự thử lại sau <span id="sec">15</span> giây.</p>
+  <code id="err"></code>
+  <a id="retry" href="https://chat.zalo.me/">Thử lại ngay</a>
+  <script src="offline.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "jalo-native",
+  "productName": "Jalo",
+  "version": "1.0.0",
+  "description": "Jalo - desktop client đa tài khoản cho Zalo Web, dữ liệu tách riêng khỏi Zalo PC (Windows/Linux)",
+  "homepage": "https://github.com/your-org/jalo-native",
+  "desktopName": "jalo.desktop",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Haoireal",
+    "email": "haoireal@gmail.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node scripts/check.js",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:linux": "electron-builder --linux AppImage deb --x64",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "45.2.2",
+    "electron-builder": "26.18.0"
+  }
+}

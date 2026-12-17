@@ -1,0 +1,163 @@
+:root {
+  --bg: #14161a;
+  --bg-2: #1d2026;
+  --fg: #e7e9ee;
+  --fg-dim: #8b91a0;
+  --accent: #0068ff;
+  --danger: #ff3b30;
+  --w: 68px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 "Segoe UI", "Inter", "Noto Sans", Ubuntu, system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 6px;
+  background: var(--bg);
+  border-right: 1px solid #0b0c0f;
+}
+.accounts {
+  list-style: none;
+  margin: 0;
+  padding: 7px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 190px);
+  scrollbar-width: none;
+  width: 100%;
+  align-items: center;
+}
+.accounts::-webkit-scrollbar { display: none; }
+.acc {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+}
+.acc button {
+  all: unset;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: .02em;
+  color: #fff;
+  cursor: pointer;
+  transition: border-radius .15s ease, transform .1s ease, opacity .15s;
+  opacity: .78;
+}
+.acc button:hover { border-radius: 12px; opacity: 1; }
+.acc button:active { transform: scale(.95); }
+.acc button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.acc.active button { opacity: 1; border-radius: 12px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(255,255,255,.85); }
+.acc::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background: #fff;
+  transform: translateY(-50%);
+  transition: height .15s ease;
+}
+.acc:hover::before { height: 18px; }
+.acc.active::before { height: 34px; }
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg);
+  pointer-events: none;
+}
+.acc.muted .badge { background: #5c6270; }
+.muted-icon {
+  position: absolute;
+  bottom: -3px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  box-shadow: 0 0 0 2px var(--bg);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.muted-icon svg { width: 10px; height: 10px; stroke: var(--fg-dim); fill: none; stroke-width: 2.5; }
+.acc.drag-over button { box-shadow: 0 0 0 2px var(--accent); }
+.tool {
+  all: unset;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--fg-dim);
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.tool:hover { background: var(--bg-2); color: var(--fg); }
+.tool:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#add { border: 1.5px dashed #3a3f4b; margin-top: 4px; }
+#add:hover { border-color: var(--fg-dim); }
+.spacer { flex: 1; }
+#dnd .bell-off { display: none; }
+#dnd[aria-pressed="true"] { color: #ffb020; }
+#dnd[aria-pressed="true"] .bell-on { display: none; }
+#dnd[aria-pressed="true"] .bell-off { display: block; }
+.placeholder {
+  position: fixed;
+  inset: 0 0 0 var(--w);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--fg-dim);
+  background: #f4f5f7;
+}
+.loader {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #d5d9e0;
+  border-top-color: var(--accent);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .loader { animation: none; }
+  * { transition: none !important; }
+}

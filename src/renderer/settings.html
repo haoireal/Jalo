@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Cài đặt Jalo</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <aside class="nav">
+    <div class="brand"><img src="../assets/icon.png" alt=""> <span>Jalo</span></div>
+    <a href="#accounts" class="active">Tài khoản</a>
+    <a href="#general">Chung</a>
+    <a href="#notify">Thông báo</a>
+    <a href="#downloads">Tải xuống</a>
+    <a href="#data">Dữ liệu &amp; bảo mật</a>
+    <a href="#about">Giới thiệu</a>
+  </aside>
+
+  <main id="content">
+    <section id="accounts">
+      <header>
+        <h2>Tài khoản</h2>
+        <button id="add-acc" class="btn primary">+ Thêm tài khoản</button>
+      </header>
+      <p class="hint">Mỗi tài khoản có phiên đăng nhập, cookie và bộ nhớ đệm riêng. Có thể đặt proxy riêng cho từng tài khoản (http://, socks5://).</p>
+      <div id="acc-list" class="acc-list"></div>
+    </section>
+
+    <section id="general">
+      <h2>Chung</h2>
+      <label class="row"><span><b>Thu nhỏ xuống khay khi đóng cửa sổ</b><small>Jalo tiếp tục nhận tin nhắn khi cửa sổ bị đóng.</small></span><input type="checkbox" data-setting="closeToTray"></label>
+      <label class="row"><span><b>Khởi động cùng hệ thống</b><small>Chỉ hoạt động ở bản đã đóng gói (installer / portable / AppImage).</small></span><input type="checkbox" data-setting="startWithOS"></label>
+      <label class="row"><span><b>Mở ở chế độ ẩn</b><small>Khi khởi động, chỉ hiện icon ở khay hệ thống.</small></span><input type="checkbox" data-setting="startMinimized"></label>
+      <label class="row"><span><b>Kiểm tra chính tả</b><small>Tiếng Việt + tiếng Anh (nếu có từ điển).</small></span><input type="checkbox" data-setting="spellcheck"></label>
+      <label class="row"><span><b>Tăng tốc phần cứng (GPU)</b><small>Tắt nếu bị màn hình đen/nhấp nháy. Cần khởi động lại.</small></span><input type="checkbox" data-setting="hardwareAcceleration" data-restart></label>
+      <label class="row"><span><b>Cho phép DevTools</b><small>F12 / Ctrl+Shift+I — chỉ dùng khi debug.</small></span><input type="checkbox" data-setting="allowDevTools"></label>
+      <div class="shortcuts">
+        <h3>Phím tắt</h3>
+        <dl>
+          <dt>Ctrl+1 … 9</dt><dd>Chuyển tài khoản</dd>
+          <dt>Ctrl+Tab</dt><dd>Tài khoản kế tiếp</dd>
+          <dt>Ctrl+Shift+N</dt><dd>Thêm tài khoản</dd>
+          <dt>Ctrl+R / F5</dt><dd>Tải lại (Shift: bỏ cache)</dd>
+          <dt>Ctrl + / − / 0</dt><dd>Phóng to / thu nhỏ / mặc định</dd>
+          <dt>Ctrl+,</dt><dd>Cài đặt</dd>
+          <dt>F11</dt><dd>Toàn màn hình</dd>
+          <dt>Ctrl+Q</dt><dd>Thoát hẳn</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="notify">
+      <h2>Thông báo</h2>
+      <label class="row"><span><b>Bật thông báo</b><small>Thông báo native của Windows / Linux.</small></span><input type="checkbox" data-setting="notifications"></label>
+      <label class="row"><span><b>Hiện nội dung tin nhắn</b><small>Tắt để chỉ hiện "Bạn có tin nhắn mới" (riêng tư khi chia sẻ màn hình).</small></span><input type="checkbox" data-setting="notificationPreview"></label>
+      <label class="row"><span><b>Âm thanh thông báo</b><small>Âm báo của hệ điều hành.</small></span><input type="checkbox" data-setting="notificationSound"></label>
+      <label class="row"><span><b>Không làm phiền</b><small>Tắt toàn bộ thông báo (vẫn đếm tin chưa đọc).</small></span><input type="checkbox" data-setting="dnd"></label>
+    </section>
+
+    <section id="downloads">
+      <h2>Tải xuống</h2>
+      <div class="row">
+        <span><b>Thư mục lưu</b><small id="dl-dir" class="mono"></small></span>
+        <button id="dl-choose" class="btn">Đổi…</button>
+      </div>
+      <label class="row"><span><b>Hỏi nơi lưu mỗi lần tải</b></span><input type="checkbox" data-setting="askDownloadLocation"></label>
+    </section>
+
+    <section id="data">
+      <h2>Dữ liệu &amp; bảo mật</h2>
+      <div class="row">
+        <span><b>Thư mục dữ liệu Jalo</b><small id="data-dir" class="mono"></small><small id="data-mode"></small></span>
+        <button id="open-data" class="btn">Mở thư mục</button>
+      </div>
+      <ul class="facts">
+        <li>Jalo dùng thư mục dữ liệu riêng, <b>không đọc/ghi</b> dữ liệu của ứng dụng Zalo PC chính thức. Hai ứng dụng chạy song song độc lập.</li>
+        <li>Đăng nhập diễn ra trực tiếp trên <span class="mono">chat.zalo.me</span>. Jalo không lưu mật khẩu, không gửi dữ liệu đi đâu khác.</li>
+        <li>Link ngoài Zalo luôn mở bằng trình duyệt mặc định.</li>
+        <li>Muốn chạy nhiều bộ Jalo hoàn toàn tách biệt: chạy với <span class="mono">--data-dir=&lt;thư mục&gt;</span>.</li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>Giới thiệu</h2>
+      <p id="versions" class="mono"></p>
+      <p class="hint">Jalo là trình bao (desktop client) cho Zalo Web, không phải ứng dụng chính thức của Zalo/VNG. Tính năng nhắn tin, gọi, gửi file… phụ thuộc vào Zalo Web.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="common.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

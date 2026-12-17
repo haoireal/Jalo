@@ -1,0 +1,61 @@
+appId: vn.haoireal.jalo
+productName: Jalo
+copyright: Copyright © 2026 Haoireal
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+compression: normal
+
+win:
+  icon: build/icon.ico
+  # Không ký số mặc định. Muốn ký: xem docs/DEPLOY.md mục "Ký số".
+  signAndEditExecutable: true
+
+nsis:
+  artifactName: ${productName}-${version}-setup-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Jalo
+  # Gỡ cài đặt KHÔNG xóa dữ liệu đăng nhập (%APPDATA%\Jalo) trừ khi người dùng tự xóa
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+
+linux:
+  icon: build/icons
+  category: Network;InstantMessaging;Chat
+  maintainer: Haoireal <haoireal@gmail.com>
+  synopsis: Desktop client đa tài khoản cho Zalo Web
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+  executableName: jalo
+  syncDesktopName: true
+  desktop:
+    entry:
+      Name: Jalo
+      Comment: Zalo Web client đa tài khoản
+
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+    - libasound2
+    - libgbm1
+  recommends:
+    - libayatana-appindicator3-1 | libappindicator3-1
